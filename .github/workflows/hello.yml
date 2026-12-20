@@ -3,9 +3,25 @@ name: 인사하는 일꾼
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - name: 인사하기
-        run: echo "안녕하세요! 깃허브 일꾼이 다녀갔어요."
+      - name: 창고 열기
+        uses: actions/checkout@v5
+
+      - name: 시각 적기
+        run: |
+          NOW=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
+          sed -i "/font-size:56px/ s|>[^<]*</p>|>$NOW</p>|" index.html
+
+      - name: 창고에 저장하기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "일꾼이 시각을 적었어요"
+          git push
