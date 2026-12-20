@@ -1,0 +1,11 @@
+name: 인사하는 일꾼
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 인사하기
+        run: echo "안녕하세요! 깃허브 일꾼이 다녀갔어요."
