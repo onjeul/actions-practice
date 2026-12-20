@@ -2,6 +2,9 @@ name: 날씨 일꾼
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '7 8 * * *'
+      timezone: 'Asia/Seoul'
 
 permissions:
   contents: write
